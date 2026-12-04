@@ -54,8 +54,17 @@
 
             <div class="d-flex justify-content-between">
                 <h5 th:text="${request.title}">Request Title</h5>
-                <span class="badge bg-secondary"
-                      th:text="${request.status}">OPEN</span>
+                <span class="badge"
+                      th:classappend="${request.status == 'OPEN' ? 'bg-primary' :
+                                        request.status ==  'IN_PROGRESS' ? 'bg-warning text-dark' :
+                                        request.status == 'COMPLETED' ? 'bg-success' :
+                                        'bg-secondary'}"
+                      th:text="${request.status == 'OPEN' ? 'Open' :
+                                request.status == 'IN_PROGRESS' ? 'In Progress' :
+                                request.status == 'COMPLETED' ? 'Completed' :
+                                request.status}">
+                </span>
+
             </div>
 
             <p class="text-muted mb-2">

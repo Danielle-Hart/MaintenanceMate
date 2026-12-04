@@ -1,7 +1,7 @@
 package com.maintenancemate.controller;
 
 import com.maintenancemate.model.Announcement;
-import com.maintenancemate.repository.AnnouncementRepository;
+import com.maintenancemate.service.AnnouncementService;
 import jakarta.validation.Valid;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
@@ -13,45 +13,60 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 @Controller
 public class AnnouncementController {
 
-    private final AnnouncementRepository announcementRepository;
+    private final AnnouncementService service;
 
-    public AnnouncementController(AnnouncementRepository announcementRepository) {
-        this.announcementRepository = announcementRepository;
+    public AnnouncementController(AnnouncementService service) {
+        this.service = service;
     }
 
-    // Everyone who is logged in can view announcements
+    // READ: Everyone logged in can view announcements
     @GetMapping("/announcements")
     public String viewAnnouncements(Model model) {
         model.addAttribute("announcements",
-                announcementRepository.findAllByOrderByCreatedAtDesc());
+                service.getAnnouncements());
+
         return "announcements";
     }
 
-    // Managers/admins only (enforced in SecurityConfig)
+    // CREATE: Display form
     @GetMapping("/manager/announcements/new")
     public String showForm(Model model) {
         model.addAttribute("announcement", new Announcement());
+
         return "announcement-form";
     }
 
+    // CREATE: Save announcement
     @PostMapping("/manager/announcements")
-    public String create(@Valid @ModelAttribute("announcement") Announcement announcement,
-                         BindingResult result,
-                         Authentication auth,
-                         RedirectAttributes redirectAttributes) {
+    public String create(
+            @Valid @ModelAttribute("announcement") Announcement announcement,
+            BindingResult result,
+            Authentication auth,
+            RedirectAttributes redirectAttributes) {
+
         if (result.hasErrors()) {
             return "announcement-form";
         }
-        announcement.setPostedBy(auth.getName());
-        announcementRepository.save(announcement);
-        redirectAttributes.addFlashAttribute("success", "Announcement posted!");
+
+        service.createAnnouncement(announcement, auth.getName());
+
+        redirectAttributes.addFlashAttribute(
+                "success", "Announcement posted!");
+
         return "redirect:/announcements";
     }
 
+    // DELETE: Remove announcement
     @PostMapping("/manager/announcements/{id}/delete")
-    public String delete(@PathVariable Long id, RedirectAttributes redirectAttributes) {
-        announcementRepository.deleteById(id);
-        redirectAttributes.addFlashAttribute("success", "Announcement deleted.");
+    public String delete(
+            @PathVariable Long id,
+            RedirectAttributes redirectAttributes) {
+
+        service.deleteAnnouncement(id);
+
+        redirectAttributes.addFlashAttribute(
+                "success", "Announcement deleted.");
+
         return "redirect:/announcements";
     }
 }
