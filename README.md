@@ -1,5 +1,12 @@
 # MaintenanceMate:
 
+## Login Credentials
+| Role | Username | Password |
+|---|---|---|
+| Administrator | admin | ChangeMe123! |
+| Property Manager | manager | ChangeMe123! |
+| Resident | resident | ChangeMe123! |
+
 ## Project Description
 Maintenance Mate is a Spring Boot web application designed to help apartment residents submit and track maintenance requests while allowing property managers to organize and manage them.
 
@@ -9,12 +16,19 @@ The application aims to reduce delays, miscommunication, and lost information by
 ## Target Users
 - **Residents:** Submit requests and track their progress.
 - **Property Managers:** Review, update, and manage maintenance requests.
+- **Admin:** Access management features and oversee maintenance requests and announcements.
 
-## Planned Features
-- Submit and track maintenance requests.
-- Manage maintenance tickets and their statuses.
-- Post maintenance announcements.
+## Implemented Features
 - Secure user login and logout.
+- Role-based access control for residents, managers, and administrators. 
+- Maintenance request submission and tracking. 
+- Complete CRUD functionality for maintenance requests. 
+- Manager and administrator status management. 
+- Color-coded request statuses: Open, In Progress, and Completed. 
+- Property announcement creation, viewing, and deletion. 
+- Input validation and confirmation messages. 
+- Persistent data storage using MySQL. 
+- Bootstrap-based user interface.
 
 **CRUD Operations:**
 - **Create:** Submit maintenance requests.
@@ -25,13 +39,21 @@ The application aims to reduce delays, miscommunication, and lost information by
 ## Technology Stack
 - **Backend:** Java, Spring Boot
 - **Frontend:** HTML, CSS, JavaScript, Thymeleaf, Bootstrap
-- **Database:** MySQL, Spring Data JPA
+- **Database:** MySQL, Spring Data JPA, Hibernate
 - **Security:** Spring Security
-- **Architecture:** Spring MVC
+- **Build Tool:** Maven
+- **Architecture:** Spring MVC, Controller-Service-Repository
 - **Tools:** IntelliJ IDEA, GitHub, phpMyAdmin, Figma/Canva
 
 ## Application Design
 The interface includes a secure login page, maintenance dashboard, request submission form, request management pages, and property announcements.
+- Login Page
+- Dashboard
+- Maintenance Requests Page
+- New Maintenance Request Form
+- Edit Maintenance Request Form
+- Property Announcements Page
+- New Announcement Form
 
 ## Team Members
 
